@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Climate Risk Intelligence System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7f6;
+            color: #263238;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0b6b50, #124f70);
+            color: white;
+            padding: 25px 40px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 7px;
+        }
+
+        .header p {
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 25px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .card h3 {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .card .value {
+            font-size: 25px;
+            font-weight: bold;
+            color: #176b4d;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+        }
+
+        .panel {
+            background: white;
+            padding: 28px;
+            border-radius: 18px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .panel h2 {
+            margin-bottom: 22px;
+            color: #176b4d;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        input {
+            padding: 12px;
+            border: 1px solid #d0d7d4;
+            border-radius: 9px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #176b4d;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #176b4d, #125c7a);
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .result-box {
+            text-align: center;
+            padding: 25px 15px;
+            border-radius: 15px;
+            background: #f5faf8;
+        }
+
+        .result-icon {
+            font-size: 55px;
+            margin-bottom: 12px;
+        }
+
+        .risk {
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .confidence {
+            font-size: 17px;
+            color: #555;
+            margin-bottom: 18px;
+        }
+
+        .progress {
+            width: 100%;
+            height: 10px;
+            background: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #176b4d;
+            transition: width 0.5s;
+        }
+
+        .explanation {
+            margin-top: 22px;
+            padding: 18px;
+            background: #f7f9f8;
+            border-radius: 12px;
+        }
+
+        .explanation h3 {
+            color: #176b4d;
+            margin-bottom: 8px;
+        }
+
+        .explanation p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .recommendation {
+            margin-top: 18px;
+            padding: 18px;
+            background: #fff8e8;
+            border-radius: 12px;
+        }
+
+        .recommendation h3 {
+            margin-bottom: 8px;
+            color: #8a6500;
+        }
+
+        .recommendation p {
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .history-panel {
+            margin-top: 25px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #176b4d;
+            color: white;
+            padding: 13px;
+            text-align: center;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f5f9f7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 900px) {
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                padding: 22px;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>🌍 Climate Risk Intelligence System</h1>
+
+        <p>
+            Machine Learning based environmental risk classification
+        </p>
+
+    </div>
+
+
+    <div class="container">
+
+
+        <!-- STAT CARDS -->
+
+        <div class="stats">
+
+            <div class="card">
+                <h3>🌡️ Temperature</h3>
+                <div class="value" id="tempCard">-- °C</div>
+            </div>
+
+            <div class="card">
+                <h3>💧 Humidity</h3>
+                <div class="value" id="humidityCard">-- %</div>
+            </div>
+
+            <div class="card">
+                <h3>🌫️ AQI</h3>
+                <div class="value" id="aqiCard">--</div>
+            </div>
+
+            <div class="card">
+                <h3>🌧️ Rainfall</h3>
+                <div class="value" id="rainfallCard">-- mm</div>
+            </div>
+
+        </div>
+
+
+        <!-- INPUT + RESULT -->
+
+        <div class="main-grid">
+
+
+            <!-- INPUT -->
+
+            <div class="panel">
+
+                <h2>Environmental Parameters</h2>
+
+                <div class="form-grid">
+
+                    <div class="input-group">
+                        <label>Maximum Temperature (°C)</label>
+                        <input type="number" id="temperature_max" step="0.1" placeholder="Example: 35">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Minimum Temperature (°C)</label>
+                        <input type="number" id="temperature_min" step="0.1" placeholder="Example: 22">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Average Temperature (°C)</label>
+                        <input type="number" id="temperature_avg" step="0.1" placeholder="Example: 29">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Humidity (%)</label>
+                        <input type="number" id="humidity" step="0.1" placeholder="Example: 70">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Rainfall (mm)</label>
+                        <input type="number" id="rainfall" step="0.1" placeholder="Example: 25">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Wind Speed (km/h)</label>
+                        <input type="number" id="wind_speed" step="0.1" placeholder="Example: 15">
+                    </div>
+
+                    <div class="input-group">
+                        <label>AQI</label>
+                        <input type="number" id="aqi" step="0.1" placeholder="Example: 100">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Pressure (hPa)</label>
+                        <input type="number" id="pressure" step="0.1" placeholder="Example: 1013">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Cloud Cover (%)</label>
+                        <input type="number" id="cloud_cover" step="0.1" placeholder="Example: 50">
+                    </div>
+
+                </div>
+
+                <button onclick="predictRisk()">
+                    🔍 Analyze Climate Risk
+                </button>
+
+            </div>
+
+
+            <!-- RESULT -->
+
+            <div class="panel">
+
+                <h2>Risk Assessment</h2>
+
+                <div class="result-box">
+
+                    <div class="result-icon" id="resultIcon">
+                        🌍
+                    </div>
+
+                    <div class="risk" id="result">
+                        Awaiting Prediction
+                    </div>
+
+                    <div class="confidence" id="confidence">
+                        Enter environmental parameters
+                    </div>
+
+                    <div class="progress">
+
+                        <div
+                            class="progress-bar"
+                            id="progressBar">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EXPLANATION -->
+
+                <div
+                    class="explanation hidden"
+                    id="explanationBox">
+
+                    <h3>📊 Risk Analysis</h3>
+
+                    <p id="explanation"></p>
+
+                </div>
+
+
+                <!-- RECOMMENDATION -->
+
+                <div
+                    class="recommendation hidden"
+                    id="recommendationBox">
+
+                    <h3>🛡️ Recommended Action</h3>
+
+                    <p id="recommendation"></p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PREDICTION HISTORY -->
+
+        <div class="panel history-panel">
+
+            <h2>📋 Prediction History</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Time</th>
+                            <th>Temperature</th>
+                            <th>AQI</th>
+                            <th>Risk</th>
+                            <th>Confidence</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="historyBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <footer>
+
+        Climate Risk Intelligence System |
+        Machine Learning & Flask
+
+    </footer>
+
+
+    <script>
+
+        async function predictRisk() {
+
+            const temperature_max =
+                parseFloat(document.getElementById("temperature_max").value);
+
+            const temperature_min =
+                parseFloat(document.getElementById("temperature_min").value);
+
+            const temperature_avg =
+                parseFloat(document.getElementById("temperature_avg").value);
+
+            const humidity =
+                parseFloat(document.getElementById("humidity").value);
+
+            const rainfall =
+                parseFloat(document.getElementById("rainfall").value);
+
+            const wind_speed =
+                parseFloat(document.getElementById("wind_speed").value);
+
+            const aqi =
+                parseFloat(document.getElementById("aqi").value);
+
+            const pressure =
+                parseFloat(document.getElementById("pressure").value);
+
+            const cloud_cover =
+                parseFloat(document.getElementById("cloud_cover").value);
+
+
+            /* Validation */
+
+            if (
+                isNaN(temperature_max) ||
+                isNaN(temperature_min) ||
+                isNaN(temperature_avg) ||
+                isNaN(humidity) ||
+                isNaN(rainfall) ||
+                isNaN(wind_speed) ||
+                isNaN(aqi) ||
+                isNaN(pressure) ||
+                isNaN(cloud_cover)
+            ) {
+
+                alert("Please enter all environmental parameters.");
+
+                return;
+            }
+
+
+            if (humidity < 0 || humidity > 100) {
+
+                alert("Humidity must be between 0 and 100%.");
+
+                return;
+            }
+
+
+            if (cloud_cover < 0 || cloud_cover > 100) {
+
+                alert("Cloud cover must be between 0 and 100%.");
+
+                return;
+            }
+
+
+            if (
+                rainfall < 0 ||
+                wind_speed < 0 ||
+                aqi < 0 ||
+                pressure < 0
+            ) {
+
+                alert("Values cannot be negative.");
+
+                return;
+            }
+
+
+            /* Update dashboard cards */
+
+            document.getElementById("tempCard").innerText =
+                temperature_avg + " °C";
+
+            document.getElementById("humidityCard").innerText =
+                humidity + " %";
+
+            document.getElementById("aqiCard").innerText =
+                aqi;
+
+            document.getElementById("rainfallCard").innerText =
+                rainfall + " mm";
+
+
+            try {
+
+                const response = await fetch("/predict", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        temperature_max: temperature_max,
+                        temperature_min: temperature_min,
+                        temperature_avg: temperature_avg,
+                        humidity: humidity,
+                        rainfall: rainfall,
+                        wind_speed: wind_speed,
+                        aqi: aqi,
+                        pressure: pressure,
+                        cloud_cover: cloud_cover
+
+                    })
+
+                });
+
+
+                const data = await response.json();
+
+
+                if (!response.ok) {
+
+                    alert("Error: " + data.error);
+
+                    return;
+                }
+
+
+                const risk = data.risk_category;
+
+                const confidence = data.confidence;
+
+
+                /* Confidence */
+
+                document.getElementById("confidence").innerText =
+                    "Model Confidence: " + confidence + "%";
+
+
+                document.getElementById("progressBar").style.width =
+                    confidence + "%";
+
+
+                let explanation = "";
+
+                let recommendation = "";
+
+                let icon = "";
+
+
+                /* Risk conditions */
+
+                if (risk === "High") {
+
+                    icon = "🔴";
+
+                    explanation =
+                        "High environmental risk detected. " +
+                        "The current environmental parameters indicate " +
+                        "potentially unfavorable conditions.";
+
+                    recommendation =
+                        "Avoid unnecessary outdoor exposure, monitor " +
+                        "environmental conditions and follow local safety alerts.";
+
+                }
+
+
+                else if (risk === "Medium") {
+
+                    icon = "🟠";
+
+                    explanation =
+                        "Moderate environmental risk detected. " +
+                        "Some environmental parameters require monitoring.";
+
+                    recommendation =
+                        "Monitor AQI and weather conditions and take " +
+                        "reasonable precautions during outdoor activities.";
+
+                }
+
+
+                else {
+
+                    icon = "🟢";
+
+                    explanation =
+                        "Low environmental risk detected. " +
+                        "The current environmental conditions are relatively stable.";
+
+                    recommendation =
+                        "Normal outdoor activities can be continued while " +
+                        "keeping track of changing environmental conditions.";
+
+                }
+
+
+                /* Display result */
+
+                document.getElementById("resultIcon").innerText =
+                    icon;
+
+                document.getElementById("result").innerText =
+                    risk + " RISK";
+
+                document.getElementById("explanation").innerText =
+                    explanation;
+
+                document.getElementById("recommendation").innerText =
+                    recommendation;
+
+
+                document.getElementById("explanationBox")
+                    .classList.remove("hidden");
+
+                document.getElementById("recommendationBox")
+                    .classList.remove("hidden");
+
+
+                /* Add prediction to history */
+
+                const time =
+                    new Date().toLocaleTimeString();
+
+
+                const row = `
+
+                    <tr>
+
+                        <td>
+                            ${time}
+                        </td>
+
+                        <td>
+                            ${temperature_avg} °C
+                        </td>
+
+                        <td>
+                            ${aqi}
+                        </td>
+
+                        <td style="font-weight:bold;">
+                            ${risk}
+                        </td>
+
+                        <td>
+                            ${confidence}%
+                        </td>
+
+                    </tr>
+
+                `;
+
+
+                document.getElementById("historyBody")
+                    .insertAdjacentHTML("afterbegin", row);
+
+
+            }
+
+
+            catch (error) {
+
+                alert(
+                    "Unable to connect to the prediction server."
+                );
+
+                console.error(error);
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
